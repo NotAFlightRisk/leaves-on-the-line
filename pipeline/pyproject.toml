@@ -3,7 +3,7 @@ name = "leaves"
 version = "0.0.0"
 description = "Rolls Network Rail's delay attribution files up into what Leaves on the Line shows"
 requires-python = ">=3.12"
-dependencies = ["sentry-sdk>=2.40"]
+dependencies = ["sentry-sdk>=3.0"]
 
 [project.scripts]
 leaves = "leaves.cli:main"
