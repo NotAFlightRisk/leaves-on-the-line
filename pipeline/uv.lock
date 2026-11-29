@@ -44,7 +44,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "sentry-sdk", specifier = ">=2.40" }]
+requires-dist = [{ name = "sentry-sdk", specifier = ">=3.0" }]
 
 [package.metadata.requires-dev]
 dev = [

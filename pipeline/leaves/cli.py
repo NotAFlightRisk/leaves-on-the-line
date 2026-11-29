@@ -194,7 +194,11 @@ def main() -> None:
     if os.environ.get('SENTRY_DSN'):
         import sentry_sdk
 
-        sentry_sdk.init(dsn=os.environ['SENTRY_DSN'], send_default_pii=False, traces_sample_rate=0)
+        sentry_sdk.init(
+            dsn=os.environ['SENTRY_DSN'],
+            attach_stacktrace=False,
+            data_collection={'user_info': False, 'stack_frame_variables': False},
+        )
 
     if args.command == 'glossary':
         glossary.extract(args.xlsx)
