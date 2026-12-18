@@ -62,7 +62,11 @@ def managers() -> dict[str, tuple[str, str]]:
 
 @cache
 def stanox() -> dict[str, dict[str, str]]:
-    return {row['stanox']: row for row in glossary.load('stanox')}
+    rows = {row['stanox']: row for row in glossary.load('stanox')}
+    # crs.csv's fixes go last, so a station's route still comes from its own glossary row
+    for fix in glossary.load('crs'):
+        rows[fix['stanox']] = rows.pop(fix['stanox']) | {'crs': fix['crs']}
+    return rows
 
 
 @cache
