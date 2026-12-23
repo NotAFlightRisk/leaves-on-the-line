@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM ghcr.io/astral-sh/uv:0.13 AS uv
+FROM --platform=$BUILDPLATFORM ghcr.io/astral-sh/uv:0.14 AS uv
 
 FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 COPY --from=uv /uv /bin/uv
