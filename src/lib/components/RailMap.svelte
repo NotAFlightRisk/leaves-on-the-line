@@ -33,7 +33,7 @@
     const top = Math.max(1, ...values.values());
     return {
       type: 'FeatureCollection' as const,
-      features: [...values].map(([i, value]) => {
+      features: [...(features.length ? values : [])].map(([i, value]) => {
         const [kind, name, ...c] = features[i];
         const geometry =
           kind === 'line'
